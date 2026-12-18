@@ -53,7 +53,7 @@
                 #e2e8f0 20px
             );
         }
-        /* 탭 전환 애니메이션 */
+        /* 콘텐츠 페이드인 애니메이션 */
         .fade-in {
             animation: fadeIn 0.3s ease-in-out;
         }
@@ -298,192 +298,212 @@
                 </div>
             </div>
 
-            <!-- 조달청 물품등록 규격 요약표 (탭 전환) -->
+            <!-- 조달청 물품등록 규격 요약표 (3개 품목 세로 펼침) -->
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-6 sm:p-8 border-b border-slate-200 bg-navy-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h3 class="text-xl font-extrabold">조달청 물품등록 규격 요약표</h3>
                         <p class="text-sm text-slate-300 mt-1">공식 카탈로그 기준 물품식별번호, 규격, 두께, 용도 및 단가(m²당)</p>
                     </div>
-                    <!-- 탭 버튼 -->
-                    <div class="flex flex-wrap gap-2" role="tablist">
-                        <button type="button" data-tab="slip" class="spec-tab active px-4 py-2 rounded-xl text-sm font-bold bg-eco-600 text-white transition-all">미끄럼방지</button>
-                        <button type="button" data-tab="coat" class="spec-tab px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">도막형 바닥재</button>
-                        <button type="button" data-tab="soil" class="spec-tab px-4 py-2 rounded-xl text-sm font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition-all">흙콘크리트</button>
+                    <!-- 전체 펼침 상태 표시 -->
+                    <div class="spec-status inline-flex items-center gap-2.5 self-start sm:self-center shrink-0 px-5 py-2.5 rounded-xl bg-white/10 text-slate-200 text-sm font-bold whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-eco-500" aria-hidden="true"></span>
+                        3개 품목 전체 펼침
                     </div>
                 </div>
 
-                <!-- 표 1: 미끄럼방지 포장재 -->
-                <div id="tab-slip" class="spec-panel fade-in overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[600px]">
-                        <thead>
-                            <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold border-b border-slate-200">
-                                <th class="py-3.5 px-5">물품식별번호</th>
-                                <th class="py-3.5 px-5">규격명</th>
-                                <th class="py-3.5 px-5">주요 용도</th>
-                                <th class="py-3.5 px-5 text-center">두께</th>
-                                <th class="py-3.5 px-5 text-right">단가 (m²)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24235966</td>
-                                <td class="py-3.5 px-5 font-semibold">패턴형 미끄럼방지포장재 SY-300</td>
-                                <td class="py-3.5 px-5">위험도로</td>
-                                <td class="py-3.5 px-5 text-center">3mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">30,000원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24235968</td>
-                                <td class="py-3.5 px-5 font-semibold">패턴형 미끄럼방지포장재 SY-400</td>
-                                <td class="py-3.5 px-5">스쿨존</td>
-                                <td class="py-3.5 px-5 text-center">4mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">35,000원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24236294</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-T, 스탬프</td>
-                                <td class="py-3.5 px-5">노인보호구역</td>
-                                <td class="py-3.5 px-5 text-center">3mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">40,500원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24236295</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-S, 스텐실</td>
-                                <td class="py-3.5 px-5">테마거리</td>
-                                <td class="py-3.5 px-5 text-center">3mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">35,500원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">26424467</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-G, 스탬프</td>
-                                <td class="py-3.5 px-5">교차로, 테마거리</td>
-                                <td class="py-3.5 px-5 text-center">4mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">46,000원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">26425409</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-GT, 스탬프</td>
-                                <td class="py-3.5 px-5">교차로, 테마거리</td>
-                                <td class="py-3.5 px-5 text-center">5mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">52,000원</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- 표 1: 미끄럼방지포장재 (6종) -->
+                <div id="tab-slip" class="spec-block">
+                    <div class="flex items-center gap-3 px-6 sm:px-8 pt-8 pb-4">
+                        <span class="w-10 h-10 rounded-xl bg-eco-600 text-white text-lg font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">1</span>
+                        <h4 class="text-xl sm:text-2xl font-extrabold text-navy-900">미끄럼방지포장재</h4>
+                        <span class="px-2.5 py-1 rounded-lg bg-eco-50 text-eco-700 text-xs sm:text-sm font-bold shrink-0">6종</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold border-b border-slate-200">
+                                    <th class="py-3.5 px-5">물품식별번호</th>
+                                    <th class="py-3.5 px-5">규격명</th>
+                                    <th class="py-3.5 px-5">주요 용도</th>
+                                    <th class="py-3.5 px-5 text-center">두께</th>
+                                    <th class="py-3.5 px-5 text-right">단가 (m²)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24235966</td>
+                                    <td class="py-3.5 px-5 font-semibold">패턴형 미끄럼방지포장재 SY-300</td>
+                                    <td class="py-3.5 px-5">위험도로</td>
+                                    <td class="py-3.5 px-5 text-center">3mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">30,000원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24235968</td>
+                                    <td class="py-3.5 px-5 font-semibold">패턴형 미끄럼방지포장재 SY-400</td>
+                                    <td class="py-3.5 px-5">스쿨존</td>
+                                    <td class="py-3.5 px-5 text-center">4mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">35,000원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24236294</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-T, 스탬프</td>
+                                    <td class="py-3.5 px-5">노인보호구역</td>
+                                    <td class="py-3.5 px-5 text-center">3mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">40,500원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">24236295</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-S, 스텐실</td>
+                                    <td class="py-3.5 px-5">테마거리</td>
+                                    <td class="py-3.5 px-5 text-center">3mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">35,500원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">26424467</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-G, 스탬프</td>
+                                    <td class="py-3.5 px-5">교차로, 테마거리</td>
+                                    <td class="py-3.5 px-5 text-center">4mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">46,000원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">26425409</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-GT, 스탬프</td>
+                                    <td class="py-3.5 px-5">교차로, 테마거리</td>
+                                    <td class="py-3.5 px-5 text-center">5mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">52,000원</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
                         * 하도(Primer)는 표면상태, 적용처에 따라 차등 적용됩니다.
                     </div>
                 </div>
 
-                <!-- 표 2: 도막형 바닥재 -->
-                <div id="tab-coat" class="spec-panel hidden fade-in overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[600px]">
-                        <thead>
-                            <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold border-b border-slate-200">
-                                <th class="py-3.5 px-5">물품식별번호</th>
-                                <th class="py-3.5 px-5">규격명</th>
-                                <th class="py-3.5 px-5">주요 용도</th>
-                                <th class="py-3.5 px-5 text-center">두께</th>
-                                <th class="py-3.5 px-5 text-right">단가 (m²)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25379762</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-BIKE</td>
-                                <td class="py-3.5 px-5">자전거도로, 보행로, 산책로 등</td>
-                                <td class="py-3.5 px-5 text-center">2mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">24,500원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25379763</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-STEMP</td>
-                                <td class="py-3.5 px-5">특화거리, 테마거리, 주차장 등</td>
-                                <td class="py-3.5 px-5 text-center">2mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">38,000원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380180</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-STENCIL</td>
-                                <td class="py-3.5 px-5">특화거리, 테마거리, 공원 등</td>
-                                <td class="py-3.5 px-5 text-center">2mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">32,000원</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- 표 2: 도막형 바닥재 (3종) -->
+                <div id="tab-coat" class="spec-block">
+                    <div class="flex items-center gap-3 px-6 sm:px-8 pt-8 pb-4">
+                        <span class="w-10 h-10 rounded-xl bg-eco-600 text-white text-lg font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">2</span>
+                        <h4 class="text-xl sm:text-2xl font-extrabold text-navy-900">도막형 바닥재</h4>
+                        <span class="px-2.5 py-1 rounded-lg bg-eco-50 text-eco-700 text-xs sm:text-sm font-bold shrink-0">3종</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold border-b border-slate-200">
+                                    <th class="py-3.5 px-5">물품식별번호</th>
+                                    <th class="py-3.5 px-5">규격명</th>
+                                    <th class="py-3.5 px-5">주요 용도</th>
+                                    <th class="py-3.5 px-5 text-center">두께</th>
+                                    <th class="py-3.5 px-5 text-right">단가 (m²)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25379762</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-BIKE</td>
+                                    <td class="py-3.5 px-5">자전거도로, 보행로, 산책로 등</td>
+                                    <td class="py-3.5 px-5 text-center">2mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">24,500원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25379763</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-STEMP</td>
+                                    <td class="py-3.5 px-5">특화거리, 테마거리, 주차장 등</td>
+                                    <td class="py-3.5 px-5 text-center">2mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">38,000원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380180</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-STENCIL</td>
+                                    <td class="py-3.5 px-5">특화거리, 테마거리, 공원 등</td>
+                                    <td class="py-3.5 px-5 text-center">2mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">32,000원</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
-                <!-- 표 3: 흙콘크리트 포장재 -->
-                <div id="tab-soil" class="spec-panel hidden fade-in overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[650px]">
-                        <thead>
-                            <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold border-b border-slate-200">
-                                <th class="py-3.5 px-5">물품식별번호</th>
-                                <th class="py-3.5 px-5">구분 / 규격</th>
-                                <th class="py-3.5 px-5">용도 / 옵션</th>
-                                <th class="py-3.5 px-5 text-center">두께</th>
-                                <th class="py-3.5 px-5 text-right">단가 (m²)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380184</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-CMW70 (투수 흙포장)</td>
-                                <td class="py-3.5 px-5">보도용</td>
-                                <td class="py-3.5 px-5 text-center">70mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">38,250원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380187</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-CMB70 (투수 흙포장)</td>
-                                <td class="py-3.5 px-5">자전거도로용</td>
-                                <td class="py-3.5 px-5 text-center">70mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">38,200원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380188</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-CMB100 (투수 흙포장)</td>
-                                <td class="py-3.5 px-5">자전거도로용</td>
-                                <td class="py-3.5 px-5 text-center">100mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">49,000원</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380189</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-CMP150 (투수 흙포장)</td>
-                                <td class="py-3.5 px-5">주차장용</td>
-                                <td class="py-3.5 px-5 text-center">150mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">57,500원</td>
-                            </tr>
-                            <tr class="hover:bg-eco-50/50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380182</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-SW20 (바인더 흙포장)</td>
-                                <td class="py-3.5 px-5">보도용 (평지 / 경사지·산지)</td>
-                                <td class="py-3.5 px-5 text-center">20mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">53,500원 / 55,500원</td>
-                            </tr>
-                            <tr class="hover:bg-eco-50/50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380183</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-SW30 (바인더 흙포장)</td>
-                                <td class="py-3.5 px-5">보도용 (평지 / 경사지·산지)</td>
-                                <td class="py-3.5 px-5 text-center">30mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">79,000원 / 82,000원</td>
-                            </tr>
-                            <tr class="hover:bg-eco-50/50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380185</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-SB20 (바인더 흙포장)</td>
-                                <td class="py-3.5 px-5">자전거도로용 (평지 / 경사지·산지)</td>
-                                <td class="py-3.5 px-5 text-center">20mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">57,000원 / 59,000원</td>
-                            </tr>
-                            <tr class="hover:bg-eco-50/50">
-                                <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380186</td>
-                                <td class="py-3.5 px-5 font-semibold">SY-SB30 (바인더 흙포장)</td>
-                                <td class="py-3.5 px-5">자전거도로용 (평지 / 경사지·산지)</td>
-                                <td class="py-3.5 px-5 text-center">30mm</td>
-                                <td class="py-3.5 px-5 text-right font-bold text-navy-900">79,000원 / 82,000원</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- 표 3: 흙콘크리트 (8종) -->
+                <div id="tab-soil" class="spec-block">
+                    <div class="flex items-center gap-3 px-6 sm:px-8 pt-8 pb-4">
+                        <span class="w-10 h-10 rounded-xl bg-eco-600 text-white text-lg font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">3</span>
+                        <h4 class="text-xl sm:text-2xl font-extrabold text-navy-900">흙콘크리트</h4>
+                        <span class="px-2.5 py-1 rounded-lg bg-eco-50 text-eco-700 text-xs sm:text-sm font-bold shrink-0">8종</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[650px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold border-b border-slate-200">
+                                    <th class="py-3.5 px-5">물품식별번호</th>
+                                    <th class="py-3.5 px-5">구분 / 규격</th>
+                                    <th class="py-3.5 px-5">용도 / 옵션</th>
+                                    <th class="py-3.5 px-5 text-center">두께</th>
+                                    <th class="py-3.5 px-5 text-right">단가 (m²)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380184</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-CMW70 (투수 흙포장)</td>
+                                    <td class="py-3.5 px-5">보도용</td>
+                                    <td class="py-3.5 px-5 text-center">70mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">38,250원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380187</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-CMB70 (투수 흙포장)</td>
+                                    <td class="py-3.5 px-5">자전거도로용</td>
+                                    <td class="py-3.5 px-5 text-center">70mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">38,200원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380188</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-CMB100 (투수 흙포장)</td>
+                                    <td class="py-3.5 px-5">자전거도로용</td>
+                                    <td class="py-3.5 px-5 text-center">100mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">49,000원</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380189</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-CMP150 (투수 흙포장)</td>
+                                    <td class="py-3.5 px-5">주차장용</td>
+                                    <td class="py-3.5 px-5 text-center">150mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">57,500원</td>
+                                </tr>
+                                <tr class="hover:bg-eco-50/50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380182</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-SW20 (바인더 흙포장)</td>
+                                    <td class="py-3.5 px-5">보도용 (평지 / 경사지·산지)</td>
+                                    <td class="py-3.5 px-5 text-center">20mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">53,500원 / 55,500원</td>
+                                </tr>
+                                <tr class="hover:bg-eco-50/50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380183</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-SW30 (바인더 흙포장)</td>
+                                    <td class="py-3.5 px-5">보도용 (평지 / 경사지·산지)</td>
+                                    <td class="py-3.5 px-5 text-center">30mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">79,000원 / 82,000원</td>
+                                </tr>
+                                <tr class="hover:bg-eco-50/50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380185</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-SB20 (바인더 흙포장)</td>
+                                    <td class="py-3.5 px-5">자전거도로용 (평지 / 경사지·산지)</td>
+                                    <td class="py-3.5 px-5 text-center">20mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">57,000원 / 59,000원</td>
+                                </tr>
+                                <tr class="hover:bg-eco-50/50">
+                                    <td class="py-3.5 px-5 font-mono font-semibold text-navy-900">25380186</td>
+                                    <td class="py-3.5 px-5 font-semibold">SY-SB30 (바인더 흙포장)</td>
+                                    <td class="py-3.5 px-5">자전거도로용 (평지 / 경사지·산지)</td>
+                                    <td class="py-3.5 px-5 text-center">30mm</td>
+                                    <td class="py-3.5 px-5 text-right font-bold text-navy-900">79,000원 / 82,000원</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
                         * 바인더 흙포장 단가는 재료비 + 설치비 합산 금액입니다.
                     </div>
@@ -1055,35 +1075,6 @@
             link.addEventListener('click', () => {
                 if (!mobileMenu.classList.contains('hidden')) {
                     toggleMobileMenu();
-                }
-            });
-        });
-
-        // 조달청 규격 요약표 탭 전환 기능
-        const specTabs = document.querySelectorAll('.spec-tab');
-        const specPanels = document.querySelectorAll('.spec-panel');
-
-        specTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const target = tab.getAttribute('data-tab');
-
-                // 모든 탭 스타일 초기화
-                specTabs.forEach(t => {
-                    t.classList.remove('bg-eco-600', 'text-white');
-                    t.classList.add('bg-white/10', 'text-slate-200');
-                });
-
-                // 클릭된 탭 활성화
-                tab.classList.remove('bg-white/10', 'text-slate-200');
-                tab.classList.add('bg-eco-600', 'text-white');
-
-                // 패널 전환
-                specPanels.forEach(panel => {
-                    panel.classList.add('hidden');
-                });
-                const activePanel = document.getElementById(`tab-${target}`);
-                if (activePanel) {
-                    activePanel.classList.remove('hidden');
                 }
             });
         });
